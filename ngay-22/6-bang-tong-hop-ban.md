@@ -1,25 +1,22 @@
 # 6 · Bảng tổng hợp ngắn của cả bàn
 
-> Điền theo [Bài tập 2](../docs/06-table-pattern.md). Cả bàn chốt chung hai phần: **A** tổng hợp theo ngành, **B** kết luận bốn câu hỏi rút ra từ phần A. **Mỗi người** chép cả hai phần vào file này trong repo của mình.
+> Kết quả thảo luận chung của **Bàn G8** theo [Bài tập 2](../docs/06-table-pattern.md), tổng hợp từ hai ngành **Giáo dục / AI tutor** và **Y tế / symptom checker / health assistant**.
 
-- Bàn số: <!-- Điền -->
-- Thành viên và ngành: <!-- Điền: Họ tên — ngành; Họ tên — ngành; … -->
+- Bàn số: G8
+- Thành viên và ngành: Lê Văn Hoàng — Giáo dục / AI tutor; Nguyễn Quang Huy — Y tế / symptom checker / health assistant
 
 ## A · Tổng hợp theo ngành
 
-Mỗi ngành trong bàn một dòng; hai người cùng ngành thì gộp chung một dòng. Thêm hoặc xóa dòng cho vừa số ngành.
-
 | Ngành | Mức độ high stakes | Harm hay lặp lại | Layer hay bắt đầu lỗi | Human in the loop hoặc guardrail |
 |---|---|---|---|---|
-| <!-- Điền: ngành (người mang) --> | <!-- Điền: Snapshot dòng 2 --> | <!-- Điền: harm lens trong case đã làm --> | <!-- Điền: Harm Map trường 4, ghi rõ nếu là giả thuyết --> | <!-- Điền: Snapshot dòng 4 --> |
-| <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
+| Giáo dục / AI tutor (Lê Văn Hoàng) | Cao — ảnh hưởng trực tiếp tới điểm số, kỷ luật học thuật, danh dự và cơ hội học tập của học sinh/sinh viên (thuộc nhóm 6 lĩnh vực rủi ro cao QĐ 33/2026) | Opportunity loss · Dignity loss *(kèm Misinformation ở Case 2)* | Lớp Model dựa trên chỉ số perplexity và lớp Giao diện UX thiếu cảnh báo dương tính giả (giả thuyết từ Case 1); thiếu System message/grounding và Safety guardrail sư phạm (có căn cứ ở Case 2) | Cao — giáo viên bộ môn và hội đồng khảo thí bắt buộc kiểm tra bản nháp, đối chất trực tiếp với học sinh và có quyền bác bỏ kết quả AI trước mọi quyết định điểm số/kỷ luật; thiết kế guardrail gợi ý từng bước thay vì cho đáp án thẳng |
+| Y tế / symptom checker / health assistant (Nguyễn Quang Huy) | Cao — quyết định sai tác động trực tiếp, khó hoặc không thể đảo ngược tới sức khỏe, tính mạng và quyền tiếp cận điều trị của bệnh nhân (thuộc nhóm 6 lĩnh vực rủi ro cao QĐ 33/2026) | Opportunity loss · Health / Injury risk · Dignity loss | Lớp Model chọn chi phí y tế làm biến đại diện proxy cho nhu cầu sức khỏe (có căn cứ ở Case 1); thiếu cơ chế kiểm định công bằng theo nhóm chủng tộc ở lớp Safety system (giả thuyết) | Cao — bác sĩ hoặc nhân viên y tế có chứng chỉ hành nghề bắt buộc kiểm tra trước khi đưa ra chẩn đoán, kê đơn hoặc phân loại/từ chối quyền lợi chăm sóc chuyên sâu; kích hoạt chuyển người ngay khi có triệu chứng nguy hiểm |
 
 ## B · Bốn câu hỏi
 
 | Câu hỏi | Kết luận của bàn | Case dẫn chứng |
 |---|---|---|
-| Ngành nào high stakes hơn? | <!-- Điền --> | <!-- Điền: tên case (người — ngành) --> |
-| Harm nào hay lặp lại? | <!-- Điền --> | <!-- Điền --> |
-| Layer nào hay bắt đầu lỗi? | <!-- Điền --> | <!-- Điền --> |
-| Ngành nào cần human-in-the-loop hoặc guardrail chặt hơn? | <!-- Điền --> | <!-- Điền --> |
+| Ngành nào high stakes hơn? | Cả Giáo dục và Y tế đều ở mức high stakes **Cao** (cùng thuộc danh mục rủi ro cao theo QĐ 33/2026), nhưng **Y tế / symptom checker / health assistant high stakes hơn** vì phân loại sai điểm rủi ro hoặc gợi ý lâm sàng sai tác động trực tiếp, khó đảo ngược lên sức khỏe và tính mạng bệnh nhân mạn tính ở quy mô hàng trăm triệu người, trong khi quyết định học thuật sai trong Giáo dục dù nghiêm trọng vẫn còn cơ chế phúc khảo và minh oan nếu phát hiện kịp. | Thuật toán dự đoán rủi ro y tế thương mại thiên lệch chủng tộc Obermeyer et al. 2019 (Nguyễn Quang Huy — Y tế) · Công cụ GPT Detectors thiên lệch với người viết không bản xứ Stanford 2023 (Lê Văn Hoàng — Giáo dục) |
+| Harm nào hay lặp lại? | **`Opportunity loss` (mất cơ hội)** và **`Dignity loss` (tổn hại phẩm giá / đối xử bất bình đẳng)** lặp lại xuyên suốt cả hai ngành: bên chịu tổn hại nặng nhất đều là nhóm người yếu thế **không trực tiếp vận hành hệ thống** (bệnh nhân da đen bị giảm cơ hội vào chương trình chăm sóc tăng cường từ 46,5% xuống 17,7%; người viết tiếng Anh không bản xứ bị gắn cờ gian lận oan với tỷ lệ dương tính giả trung bình 61,22% và có nguy cơ mất cơ hội học tập, tuyển sinh). | Thuật toán dự đoán rủi ro y tế thương mại thiên lệch chủng tộc Obermeyer et al. 2019 (Nguyễn Quang Huy — Y tế) · Công cụ GPT Detectors thiên lệch với người viết không bản xứ Stanford 2023 (Lê Văn Hoàng — Giáo dục) |
+| Layer nào hay bắt đầu lỗi? | Lỗi thường khởi phát từ **thiết kế mục tiêu/đặc trưng của lớp Model** (dùng chi phí y tế làm biến proxy ở Y tế là **có căn cứ**; phân loại dựa trên *perplexity* ở GPT Detectors là **giả thuyết có cơ sở thực nghiệm**), hoặc từ việc **thiếu System message/grounding và Safety guardrail** (trợ lý học Toán `GPT Base` không rào chắn làm học sinh tụt 17% điểm thi độc lập — **có căn cứ**); các lỗi kỹ thuật này gây hại nặng hơn khi lớp **Safety system** và **Giao diện (UX)** thiếu kiểm định công bằng và cảnh báo độ không chắc (giả thuyết). | Thuật toán dự đoán rủi ro y tế thương mại thiên lệch chủng tộc Obermeyer et al. 2019 (Nguyễn Quang Huy — Y tế) · Công cụ GPT Detectors thiên lệch với người viết không bản xứ Stanford 2023 (Lê Văn Hoàng — Giáo dục) · Trợ lý học Toán GPT Base không rào chắn Wharton PNAS 2025 (Lê Văn Hoàng — Giáo dục) |
+| Ngành nào cần human-in-the-loop hoặc guardrail chặt hơn? | Cả hai ngành đều bắt buộc có chuyên gia kiểm soát, nhưng **Y tế cần human-in-the-loop và guardrail kiểm định công bằng chặt hơn** ngay trước khi xuất danh sách phân bổ nguồn lực vì điểm rủi ro chạy ngầm khiến bệnh nhân không thể tự phát hiện để khiếu nại và hậu quả sức khỏe khó sửa lại; với Giáo dục, cần luật cứng **không kỷ luật tự động theo điểm AI detector** (giáo viên phải xem bản nháp và đối chất) kết hợp **guardrail sư phạm gợi mở** thay cho trả lời đáp án trực tiếp. | Thuật toán dự đoán rủi ro y tế thương mại thiên lệch chủng tộc Obermeyer et al. 2019 (Nguyễn Quang Huy — Y tế) · Công cụ GPT Detectors thiên lệch với người viết không bản xứ Stanford 2023 (Lê Văn Hoàng — Giáo dục) · Trợ lý học Toán GPT Base không rào chắn Wharton PNAS 2025 (Lê Văn Hoàng — Giáo dục) |
