@@ -1,4 +1,4 @@
-# 3 · Case study 1 — <!-- Điền tên case -->
+# 3 · Case study 1 — Thuật toán dự đoán rủi ro y tế thương mại thiên lệch chủng tộc tại Mỹ (Obermeyer et al., Science 2019)
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | Thuật toán thương mại dự đoán rủi ro y tế được triển khai tại các hệ thống y tế Mỹ (bài nghiên cứu gốc trên *Science* ẩn danh tên sản phẩm; bài tin trên *Nature* nêu các hệ thống tương tự được phát triển bởi các hãng như Optum) [1][2] |
+| 2. Thời gian, địa điểm / bối cảnh | Công bố ngày 25/10/2019 · Dữ liệu bệnh nhân tại một bệnh viện học thuật lớn ở Mỹ · Bối cảnh: hệ thống y tế dùng thuật toán chấm điểm rủi ro để tự động chọn bệnh nhân có nhu cầu y tế phức tạp vào chương trình quản lý chăm sóc chuyên sâu ("high-risk care management") [1][2] |
+| 3. AI được dùng để làm gì | Chấm điểm rủi ro sức khỏe dựa trên dữ liệu lịch sử y tế/bảo hiểm nhằm dự đoán nhu cầu chăm sóc tương lai và xác định bệnh nhân được giới thiệu vào chương trình chăm sóc tăng cường [1] |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | **Đã xảy ra** (được kiểm chứng trên dữ liệu thực tế): ở cùng một mức điểm rủi ro, bệnh nhân da đen mắc nhiều bệnh mạn tính chưa kiểm soát hơn đáng kể so với bệnh nhân da trắng. Nguyên nhân là thuật toán dùng **chi phí y tế** làm biến đại diện (proxy) cho nhu cầu sức khỏe; do bất bình đẳng tiếp cận chăm sóc khiến chi phí y tế của bệnh nhân da đen thấp hơn ở cùng mức độ bệnh, thuật toán kết luận sai rằng họ khỏe hơn và ít giới thiệu họ vào chương trình hỗ trợ hơn [1][2] |
+| 5. Số liệu có nguồn | (1) Khoảng **200 triệu** người Mỹ mỗi năm chịu tác động bởi nhóm thuật toán dự đoán rủi ro y tế thương mại cùng loại tại Mỹ [1][2]. <br> (2) Mẫu phân tích chính gồm **49.618** bệnh nhân (**43.539** tự nhận là da trắng và **6.079** tự nhận là da đen) tại một bệnh viện học thuật lớn ở Mỹ [1]. <br> (3) Nếu khắc phục thiên lệch (dựa trên nhu cầu sức khỏe thực thay vì chi phí y tế), tỷ lệ bệnh nhân da đen được đưa vào diện nhận chăm sóc tăng cường tăng từ **17,7%** lên **46,5%** [1]. |
+| 6. Nguồn | [1] Ziad Obermeyer, Brian Powers, Christine Vogeli, Sendhil Mullainathan · "Dissecting racial bias in an algorithm used to manage the health of populations" · *Science* (Vol. 366, Issue 6464, pp. 447–453; bản tóm tắt công khai trên PubMed) · 25/10/2019 · https://pubmed.ncbi.nlm.nih.gov/31649194/ · DOI: https://www.science.org/doi/10.1126/science.aax2342 (trích tóm tắt: *"Remedying this disparity would increase the percentage of Black patients receiving additional help from 17.7 to 46.5%."*) <br> [2] Heidi Ledford · "Millions of black people affected by racial bias in health-care algorithms" · *Nature* · 24/10/2019 · https://www.nature.com/articles/d41586-019-03228-6 |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận** (theo *Science* [1] và *Nature* [2]): thuật toán dùng chi phí y tế làm biến đại diện đã xếp điểm rủi ro thấp hơn cho bệnh nhân da đen so với bệnh nhân da trắng có cùng mức bệnh; mẫu chính gồm 49.618 bệnh nhân (43.539 da trắng, 6.079 da đen); nhóm thuật toán tương tự áp dụng cho khoảng 200 triệu người Mỹ mỗi năm; sửa mục tiêu dự đoán làm tăng tỷ lệ bệnh nhân da đen nhận chăm sóc tăng cường từ 17,7% lên 46,5%. <br> **Nhận định của tôi:** dù không dùng biến chủng tộc trực tiếp, việc chọn sai biến mục tiêu (chi phí thay vì mức độ bệnh) vẫn tái tạo bất bình đẳng hệ thống ở quy mô lớn và khiến người bệnh khó nhận biết hay phản đối vì điểm rủi ro được chấm ngầm phía sau. <br> **Chưa có bằng chứng:** bài báo gốc trên *Science* không công bố mã nguồn hay kiến trúc kỹ thuật chi tiết của thuật toán thương mại, không nêu đích danh nhà cung cấp trong tập dữ liệu chính, và không có thống kê trực tiếp bao nhiêu ca tử vong hoặc biến chứng nặng trên toàn nước Mỹ phát sinh riêng do bị loại khỏi chương trình hỗ trợ. |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Thuật toán chấm điểm rủi ro sức khỏe cho bệnh nhân và tự động quyết định hoặc đề xuất danh sách người đủ điều kiện vào chương trình quản lý chăm sóc chuyên sâu ("high-risk care management") trước khi đội ngũ y tế phân bổ nguồn lực [1]. |
+| 2. Stakeholder bị ảnh hưởng | Bệnh nhân da đen (người không trực tiếp vận hành sản phẩm nhưng chịu tác động trực tiếp từ điểm rủi ro); người thân/người chăm sóc của bệnh nhân; bác sĩ và đội ngũ quản lý chăm sóc y tế; hệ thống bệnh viện và nhà cung cấp thuật toán [1][2]. |
+| 3. Failure mode | Thiên lệch (Bias / fairness) — có căn cứ: nghiên cứu [1] chứng minh thuật toán dùng biến đại diện (proxy) là chi phí y tế trong quá khứ khiến ở cùng một mức điểm rủi ro, bệnh nhân da đen mắc nhiều bệnh mạn tính chưa kiểm soát hơn bệnh nhân da trắng và bị giảm tỷ lệ được đưa vào chương trình chăm sóc tăng cường (17,7% so với mức 46,5% nếu dự đoán theo nhu cầu sức khỏe thực) [1][2]. |
+| 4. Layer bắt đầu lỗi | Model (dữ liệu huấn luyện và biến mục tiêu) — có căn cứ từ [1]: thuật toán được huấn luyện để dự đoán chi phí y tế làm biến đại diện cho nhu cầu sức khỏe thay vì tình trạng bệnh lý thực. Về lớp Safety system và Giao diện (UX): Chưa đủ dữ liệu vì nguồn [1] không công bố kiến trúc và mã nguồn nội bộ; giả thuyết là thiếu cơ chế kiểm định công bằng theo nhóm chủng tộc ở lớp Safety system trước khi xuất danh sách. |
+| 5. Harm xảy ra là gì? | **Bệnh nhân da đen:** bị xếp điểm rủi ro thấp hơn thực tế và mất cơ hội tiếp cận chương trình chăm sóc tăng cường dù có nhiều bệnh mạn tính hơn (**đã xảy ra**, nguồn [1][2]); làm tăng khả năng bệnh tiến triển nặng hoặc gặp biến chứng (**nguy cơ**, nguồn không thống kê trực tiếp số ca biến chứng/tử vong). <br> **Người thân/người chăm sóc:** chịu thêm gánh nặng chăm sóc và chi phí khi bệnh nhân không được hỗ trợ sớm (**nguy cơ**). <br> **Bác sĩ và đội ngũ quản lý chăm sóc:** phân bổ nguồn lực y tế lệch khỏi nhóm bệnh nhân cần nhất mà không nhận ra (**đã xảy ra** trong quy trình phân bổ theo điểm rủi ro [1]). <br> **Bệnh viện và nhà cung cấp thuật toán:** chịu rủi ro uy tín, giám sát cơ quan quản lý và trách nhiệm pháp lý về phân biệt đối xử (**nguy cơ**). |
+| 6. Harm lens | Opportunity loss (mất cơ hội tiếp cận chăm sóc y tế chuyên sâu) · Health / Injury risk (nguy cơ tổn hại sức khỏe) · Dignity loss (đối xử bất bình đẳng theo chủng tộc) |
+| 7. Severity | Cao: nguồn [1][2] cho thấy thuật toán trực tiếp loại bớt nhóm bệnh nhân da đen có nhiều bệnh mạn tính chưa kiểm soát khỏi chương trình quản lý chăm sóc chuyên sâu, ảnh hưởng trực tiếp tới quyền tiếp cận điều trị và sức khỏe lâu dài. |
+| 8. Scale | Rất lớn (có số liệu): nhóm thuật toán dự đoán rủi ro y tế thương mại cùng loại tác động tới khoảng 200 triệu người Mỹ mỗi năm [1][2]; riêng mẫu phân tích chính của nghiên cứu tại một bệnh viện học thuật lớn gồm 49.618 bệnh nhân (trong đó 6.079 bệnh nhân da đen và 43.539 bệnh nhân da trắng) [1]. |
+| 9. Probability | Chưa đủ dữ liệu để đánh giá |
+| 10. Frequency | Chưa đủ dữ liệu để đánh giá |
+| 11. Vì sao? | Severity chấm Cao dựa trên mô tả hậu quả trực tiếp về tiếp cận chương trình chăm sóc bệnh mạn tính trong nguồn [1][2]. Scale có số liệu trực tiếp từ [1][2] (khoảng 200 triệu người Mỹ/năm chịu tác động bởi nhóm thuật toán cùng loại; mẫu chính 49.618 bệnh nhân, gồm 6.079 bệnh nhân da đen). Probability và Frequency ghi "Chưa đủ dữ liệu để đánh giá" vì nguồn [1][2] công bố tỷ trọng bệnh nhân da đen được chọn (17,7% so với mức 46,5% khi sửa thiên lệch) nhưng không công bố xác suất xảy ra biến chứng lâm sàng cụ thể trên từng bệnh nhân cũng như tần suất quyết định sai theo đơn vị thời gian trên toàn hệ thống. |
