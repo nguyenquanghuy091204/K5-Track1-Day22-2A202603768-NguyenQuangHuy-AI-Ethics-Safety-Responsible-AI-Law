@@ -4,4 +4,6 @@ Ghi rõ việc AI làm, bạn làm và bạn đã kiểm lại thế nào. Khôn
 
 | Việc | AI làm gì? | Bạn làm gì? | Đã kiểm lại và sửa thế nào? |
 |---|---|---|---|
-| <!-- Điền --> | | | |
+| Tìm hướng case study ngành Y tế | Gợi ý các sự cố AI thực tế trong ngành y tế kèm từ khóa tìm kiếm (nghiên cứu Obermeyer et al. 2019 trên *Science*, sự cố chatbot Tessa của NEDA năm 2023) | Chọn 2 sự kiện khác nhau cùng ngành Y tế, tự tìm và mở các nguồn gốc (*Science*/PubMed, *Nature*, *The Guardian*, *CNN Business*, *NPR*) | Đối chiếu từng con số (`200 triệu`, `49.618`, `43.539`, `6.079`, `17,7% → 46,5%`, `500–1.000 calo`, `1–2 pound/tuần`, `70.000`) và ngày đăng trực tiếp trên bài gốc; loại bỏ các link chết hoặc không khớp nội dung |
+| Soát cấu trúc và tiêu chí RUBRIC | Đối chiếu khung 7 mục Brief Case, 11 trường Harm Map, bảng tổng hợp Bàn G8 và giải thích thuật ngữ (`proxy bias`, `harmful advice`, `escalation failure`, `harm lens`) | Tự hoàn thiện nội dung từng file trong repo cá nhân, đồng bộ bảng tổng hợp chung với bạn cùng bàn (Lê Văn Hoàng — Bàn G8) | Tách rõ 3 phần ở mục 7, ghi rõ lớp lỗi giả thuyết khi nguồn không công bố kiến trúc, ghi đúng `Chưa đủ dữ liệu để đánh giá` cho các trường thiếu số liệu thay vì suy đoán |
+| Kiểm tra hình thức trước khi nộp | Hướng dẫn chạy `check_setup.py` và `scripts/kiem_nop_bai.py` trên PowerShell Windows với UTF-8 | Tự chạy script kiểm tra tại máy cá nhân và tự rà soát lại 8 câu hỏi tự soi trong `RUBRIC.md` | Sửa hết toàn bộ lỗi hình thức cho tới khi `kiem_nop_bai.py` báo `Sẵn sàng nộp` (0 lỗi `✗`) và kiểm tra hiển thị bảng trên GitHub |
